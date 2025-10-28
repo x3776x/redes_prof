@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: papu_container
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    volumes:
+      - mongo_data:/data/db
+
+  app: 
+    build: .
+    container_name: express_app
+    ports:
+      - "3033:3033"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/${MONGO_DATABASE}
+    depends_on:
+      - mongo
+    volumes:
+      - .:/usr/src/app
+
+volumes:
+  mongo_data:
